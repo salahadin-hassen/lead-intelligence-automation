@@ -7,10 +7,10 @@
 <meta name="description" content="Traceable inbound lead intake engine: validate submissions, eliminate duplicates, score buyer intent, and route qualified prospects through n8n.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='8' height='8' rx='2' fill='%233B82F6'/%3E%3Crect x='14' y='2' width='8' height='8' rx='2' fill='%23FFFFFF'/%3E%3Crect x='14' y='14' width='8' height='8' rx='2' fill='%2322C55E'/%3E%3C/svg%3E">
 <script>
-  /* Early route and theme initialization to prevent flash: default is dark, default view is landing */
+  /* Early route and theme initialization to prevent flash: default is light, default view is landing */
   (function() {
     try {
       /* Prevent browser scroll restoration from restoring prior bottom/last-section scroll position on load/reload */
@@ -23,9 +23,11 @@
       if (q === "light" || q === "dark") {
         document.documentElement.setAttribute("data-theme", q);
       } else {
-        var t = localStorage.getItem("leadintel-theme");
-        if (t === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.setAttribute("data-theme", "light");
+        var t = null;
+        try { t = localStorage.getItem("leadintel-theme"); } catch (storageError) {}
+        if (t === "dark") {
+          document.documentElement.removeAttribute("data-theme");
         }
       }
 
@@ -2015,6 +2017,1305 @@
   /* Cloudflare Turnstile widget (reserves its 65px height to avoid layout shift) */
   .turnstile-block { margin: 4px 0 16px; }
   .turnstile-widget { min-height: 65px; }
+
+  /* =====================================================================
+   * Violet dashboard layer (2026-12): lavender canvas, white rounded cards,
+   * deep navy panels and one violet accent. Light is the default theme;
+   * dark keeps the same structure on a navy base. Markup and IDs unchanged.
+   * ===================================================================== */
+  :root {
+    --violet-600: #5B4BEF;
+    --violet-500: #6D5DF6;
+    --violet-400: #8B7FF9;
+    --violet-soft: rgba(109, 93, 246, 0.12);
+    --violet-gradient: linear-gradient(135deg, #7B6CF8 0%, #5B4BEF 55%, #4B3FD6 100%);
+    --navy-900: #15162A;
+    --navy-800: #1E1F35;
+    --navy-700: #2A2B45;
+    --navy-600: #383A58;
+
+    --bg-base: #0E0F1C;
+    --bg-surface-1: #17182B;
+    --bg-surface-2: #1F2036;
+    --bg-surface-3: #282A43;
+    --bg-surface-4: #33354F;
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-default: rgba(255, 255, 255, 0.09);
+    --border-highlight: rgba(139, 127, 249, 0.45);
+    --border-active: var(--violet-400);
+    --text-primary: #F4F4FB;
+    --text-secondary: #B9BAD0;
+    --text-muted: #A3A5BF;
+    --text-dim: #74768F;
+    --focus-ring: var(--violet-400);
+    --brand-cube-color: #FFFFFF;
+    --progress-bar-color: var(--violet-500);
+    --btn-primary-bg: var(--violet-500);
+    --btn-primary-text: #FFFFFF;
+    --btn-primary-hover: var(--violet-600);
+    --hero-gradient: linear-gradient(90deg, #FFFFFF 0%, #B7AEFF 100%);
+    --reveal-word-muted: rgba(255, 255, 255, 0.22);
+    --reveal-word-active: #FFFFFF;
+    --nav-bg: rgba(23, 24, 43, 0.86);
+    --nav-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.6);
+    --input-bg: var(--bg-surface-2);
+    --input-border: transparent;
+    --input-focus-border: var(--violet-400);
+    --input-focus-bg: var(--bg-surface-3);
+    --rail-step-bg: rgba(255, 255, 255, 0.04);
+    --rail-active-bg: var(--violet-gradient);
+    --rail-active-border: transparent;
+    --chip-bg: transparent;
+    --chip-border: transparent;
+    --chip-text: var(--text-muted);
+    --chip-active-bg: var(--violet-500);
+    --chip-active-text: #FFFFFF;
+    --chip-active-border: var(--violet-500);
+    --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+    --panel-bg: #12132A;
+    --panel-text: #F4F4FB;
+    --panel-muted: #9496B4;
+    --accent-blue: #8B7FF9;
+    --accent-blue-bg: rgba(139, 127, 249, 0.14);
+
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --content-max-w: 1240px;
+  }
+
+  [data-theme="light"] {
+    --bg-base: #ECEEF6;
+    --bg-surface-1: #FFFFFF;
+    --bg-surface-2: #F4F5FA;
+    --bg-surface-3: #EAEBF4;
+    --bg-surface-4: #DCDEEC;
+    --border-subtle: #ECEDF4;
+    --border-default: #E3E5EF;
+    --border-highlight: #C9C3FB;
+    --border-active: var(--violet-500);
+    --text-primary: #17182B;
+    --text-secondary: #4A4C66;
+    --text-muted: #6B6E88;
+    --text-dim: #8E91A8;
+    --focus-ring: var(--violet-500);
+    --brand-cube-color: #17182B;
+    --btn-primary-bg: var(--violet-500);
+    --btn-primary-text: #FFFFFF;
+    --btn-primary-hover: var(--violet-600);
+    --hero-gradient: linear-gradient(90deg, #17182B 0%, #5B4BEF 100%);
+    --reveal-word-muted: rgba(23, 24, 43, 0.22);
+    --reveal-word-active: #17182B;
+    --nav-bg: rgba(255, 255, 255, 0.9);
+    --nav-shadow: 0 12px 36px -14px rgba(52, 46, 120, 0.22);
+    --input-bg: #F4F5FA;
+    --input-border: transparent;
+    --input-focus-border: var(--violet-500);
+    --input-focus-bg: #FFFFFF;
+    --chip-text: #6B6E88;
+    --card-shadow: 0 1px 2px rgba(23, 24, 43, 0.04), 0 18px 40px -28px rgba(52, 46, 120, 0.28);
+    --panel-bg: #1B1C30;
+    --accent-blue: #5B4BEF;
+    --accent-blue-bg: rgba(91, 75, 239, 0.1);
+  }
+
+  body {
+    /* Plus Jakarta Sans ships a narrow space glyph; open it up for legibility */
+    word-spacing: 0.08em;
+  }
+
+  ::selection { background: rgba(109, 93, 246, 0.25); }
+
+  /* ---- Buttons ---- */
+  .btn-primary {
+    font-size: 15px;
+    padding: 10px 20px;
+    border-color: transparent;
+    box-shadow: 0 10px 24px -10px rgba(91, 75, 239, 0.7);
+  }
+  .btn-primary:hover { box-shadow: 0 14px 28px -10px rgba(91, 75, 239, 0.8); }
+  .btn-header { font-size: 14px; padding: 8px 16px; }
+  .btn-secondary {
+    border-radius: var(--radius-full);
+    background: var(--bg-surface-1);
+    border-color: var(--border-default);
+    padding: 9px 18px;
+  }
+
+  /* ---- Navigation: white bar + dark segmented pill ---- */
+  .island-nav {
+    width: min(1240px, calc(100% - 32px));
+    max-width: none;
+    justify-content: space-between;
+    border-radius: 22px;
+    padding: 8px 8px 8px 18px;
+    border-color: var(--border-subtle);
+  }
+  .brand-wordmark { font-weight: 700; letter-spacing: -0.03em; }
+  .desktop-nav {
+    background: var(--navy-900);
+    border-radius: var(--radius-full);
+    padding: 5px;
+    gap: 2px;
+  }
+  .nav-link {
+    color: rgba(255, 255, 255, 0.72);
+    padding: 7px 16px;
+    border-radius: var(--radius-full);
+    font-size: 13.5px;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .nav-link:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+  .nav-link.active { color: #FFFFFF; background: var(--violet-500); }
+  .theme-toggle-btn, .mobile-menu-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--bg-surface-2);
+    border-color: var(--border-subtle);
+  }
+
+  /* ---- Kickers and badges ---- */
+  .section-tag {
+    font-family: var(--font-sans);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    padding: 5px 12px;
+    background: var(--bg-surface-1);
+    border-color: var(--border-subtle);
+  }
+  .section-tag-index { color: var(--violet-500); }
+  .hero-badge {
+    font-family: var(--font-sans);
+    background: var(--bg-surface-1);
+    border-color: var(--border-subtle);
+    padding: 4px 14px 4px 4px;
+  }
+  .hero-badge-tag {
+    background: var(--violet-500);
+    color: #FFFFFF;
+    border: none;
+    padding: 3px 9px;
+  }
+
+  /* ---- Hero ---- */
+  .hero-headline {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+  .hero-flow { max-width: 1040px; gap: 16px; }
+  .hero-flow-step {
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: 20px 20px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--text-primary);
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-flow-step span {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+  .hero-flow-step::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--violet-soft);
+    box-shadow: inset 0 0 0 6px var(--bg-surface-1), inset 0 0 0 28px var(--violet-400);
+    opacity: 0.85;
+  }
+  .hero-flow-step:last-child {
+    background: var(--violet-gradient);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+  .hero-flow-step:last-child span { color: rgba(255, 255, 255, 0.75); }
+  .hero-flow-step:last-child::before {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 0 0 6px transparent, inset 0 0 0 8px rgba(255, 255, 255, 0.85);
+  }
+
+  .tagline-reveal-section {
+    border: none;
+    background: transparent;
+  }
+  .tagline-container {
+    background: var(--panel-bg);
+    border-radius: 28px;
+    padding: clamp(28px, 5vw, 48px);
+    max-width: none;
+    --reveal-word-muted: rgba(255, 255, 255, 0.2);
+    --reveal-word-active: #FFFFFF;
+    color: #FFFFFF;
+  }
+  .tagline-container .section-tag {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: transparent;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .tagline-container .section-tag-index { color: var(--violet-400); }
+
+  /* ---- Demo dashboard ---- */
+  .demo-header {
+    text-align: left;
+    max-width: var(--content-max-w);
+    margin-bottom: 28px;
+  }
+  .demo-title { font-size: clamp(30px, 4vw, 40px); font-weight: 700; letter-spacing: -0.035em; }
+  .demo-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    padding: 6px 14px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .demo-workspace {
+    max-width: none;
+    gap: 20px;
+  }
+  @media (min-width: 1000px) {
+    .demo-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .processing-card { position: sticky; top: 100px; }
+  }
+
+  .intake-card, .processing-card {
+    border-radius: 28px;
+    border: 1px solid var(--border-subtle);
+    padding: clamp(20px, 3vw, 28px);
+  }
+  .intake-kicker, .proc-title { font-weight: 700; letter-spacing: -0.02em; }
+  .demo-scope-label {
+    font-family: var(--font-sans);
+    letter-spacing: 0.02em;
+    font-weight: 700;
+    border-radius: var(--radius-full);
+    padding: 4px 10px;
+    color: var(--violet-500);
+    background: var(--violet-soft);
+    border-color: transparent;
+  }
+
+  /* Presets as a segmented pill */
+  .preset-bar {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .preset-bar-title { font-family: var(--font-sans); font-weight: 600; color: var(--text-muted); }
+  .preset-chips {
+    background: var(--bg-surface-2);
+    border-radius: 18px;
+    padding: 5px;
+    gap: 4px;
+  }
+  .preset-chip {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 9px 14px;
+    font-weight: 600;
+  }
+  .preset-chip:hover { background: var(--bg-surface-1); transform: none; border-color: transparent; }
+  .preset-chip.active,
+  .preset-chip.active:hover {
+    background: var(--violet-500);
+    color: #FFFFFF;
+    border-color: transparent;
+    box-shadow: 0 8px 18px -10px rgba(91, 75, 239, 0.9);
+  }
+  .demo-back-btn,
+  .proc-kicker {
+    font-family: var(--font-sans);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  @media (max-width: 560px) {
+    .island-nav { gap: 8px; padding-left: 14px; }
+    .btn-header { display: none; }
+  }
+
+  .form-banner { border-radius: var(--radius-md); }
+
+  /* Inputs */
+  .form-input, .form-textarea {
+    border-radius: 14px;
+    border: 1px solid var(--input-border);
+  }
+  .form-input:focus, .form-textarea:focus {
+    box-shadow: 0 0 0 4px var(--violet-soft);
+  }
+  .submit-btn-full { border-radius: 16px; padding-top: 13px; padding-bottom: 13px; }
+
+  /* Outcome = the violet detail card */
+  .outcome-panel {
+    background: var(--violet-gradient);
+    border: none;
+    border-radius: 24px;
+    color: #FFFFFF;
+    box-shadow: 0 24px 48px -24px rgba(91, 75, 239, 0.8);
+    --text-primary: #FFFFFF;
+    --text-muted: rgba(255, 255, 255, 0.78);
+    --text-dim: rgba(255, 255, 255, 0.6);
+    --text-secondary: rgba(255, 255, 255, 0.85);
+  }
+  .outcome-status-icon { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+  .outcome-status-icon.success,
+  .outcome-status-icon.duplicate {
+    background: #FFFFFF;
+    border: none;
+  }
+  .outcome-status-title { font-size: 18px; font-weight: 700; }
+  .score-gauge-card,
+  .ai-insights-card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+  }
+  .score-gauge-val { font-family: var(--font-sans); font-size: 30px; line-height: 36px; font-weight: 700; }
+  .score-progress-track { background: rgba(255, 255, 255, 0.2); }
+  .outcome-actions .btn-secondary {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+  }
+  .outcome-actions .btn-primary {
+    background: #FFFFFF;
+    color: #17182B;
+    box-shadow: none;
+  }
+
+  /* Processing = the dark navy panel */
+  .processing-card {
+    background: var(--panel-bg);
+    border-color: transparent;
+    color: var(--panel-text);
+    box-shadow: 0 30px 60px -36px rgba(20, 18, 60, 0.75);
+    --text-primary: #F4F4FB;
+    --text-secondary: #C9CADC;
+    --text-muted: var(--panel-muted);
+    --text-dim: #6F7192;
+    --bg-surface-1: #12132A;
+    --bg-surface-2: rgba(255, 255, 255, 0.05);
+    --bg-surface-3: rgba(255, 255, 255, 0.09);
+    --bg-surface-4: rgba(255, 255, 255, 0.14);
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-default: rgba(255, 255, 255, 0.1);
+    --border-highlight: rgba(255, 255, 255, 0.22);
+    --btn-primary-bg: #FFFFFF;
+    --btn-primary-text: #17182B;
+  }
+  .latency-indicator {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-full);
+    padding: 4px 10px;
+  }
+  .process-rail { gap: 8px; }
+  .rail-step {
+    border: none;
+    border-radius: 18px;
+    padding: 14px 16px 14px 58px;
+    position: relative;
+  }
+  .rail-step::before {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+  }
+  #rail-step-1::before { content: "01"; }
+  #rail-step-2::before { content: "02"; }
+  #rail-step-3::before { content: "03"; }
+  #rail-step-4::before { content: "04"; }
+  .rail-step.active {
+    background: var(--violet-gradient);
+    box-shadow: 0 14px 28px -16px rgba(109, 93, 246, 0.9);
+    --text-muted: rgba(255, 255, 255, 0.82);
+    --text-dim: rgba(255, 255, 255, 0.75);
+  }
+  .rail-step.active::before { background: #FFFFFF; color: var(--violet-600); }
+  .proc-route-header { font-family: var(--font-sans); font-weight: 600; letter-spacing: 0.02em; }
+  .proc-destination-pill {
+    border: none;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    padding: 10px 8px;
+  }
+  .proc-destination-pill.selected { background: #FFFFFF; color: #17182B; }
+  .status-block {
+    border-radius: 20px;
+    border-color: transparent;
+  }
+  .status-state-tag { border-radius: var(--radius-full); }
+  .telemetry-console { border-radius: 16px; overflow: hidden; }
+
+  /* ---- Landing sections ---- */
+  .features-title, .rel-title, .cta-title { font-weight: 700; letter-spacing: -0.035em; }
+  .features-grid { gap: 16px; }
+  .feature-card,
+  .arch-node,
+  .rel-principle-item {
+    background: var(--bg-surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--card-shadow);
+  }
+  .feature-card:hover { border-color: var(--border-highlight); transform: translateY(-2px); }
+  .feature-num {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--violet-500);
+    background: var(--violet-soft);
+    border-radius: var(--radius-full);
+    padding: 3px 10px;
+    width: fit-content;
+  }
+  .arch-node.highlight-node {
+    background: var(--violet-gradient);
+    border-color: transparent;
+    color: #FFFFFF;
+    --text-muted: rgba(255, 255, 255, 0.8);
+    --text-dim: rgba(255, 255, 255, 0.7);
+  }
+  .arch-fallback-pill { border-radius: var(--radius-full); }
+  .rel-stance-card {
+    background: var(--panel-bg);
+    border: none;
+    border-radius: 28px;
+    color: #F4F4FB;
+    --text-primary: #F4F4FB;
+    --text-muted: #9496B4;
+  }
+  .cta-card {
+    background: var(--violet-gradient);
+    border: none;
+    border-radius: 32px;
+    color: #FFFFFF;
+    box-shadow: 0 30px 60px -30px rgba(91, 75, 239, 0.8);
+    --text-primary: #FFFFFF;
+    --text-muted: rgba(255, 255, 255, 0.8);
+    --text-dim: rgba(255, 255, 255, 0.7);
+    --btn-primary-bg: #FFFFFF;
+    --btn-primary-text: #17182B;
+    --btn-primary-hover: #F0EEFF;
+  }
+  .cta-card .btn-primary { box-shadow: none; }
+  .site-footer {
+    border-top: none;
+    background: var(--bg-surface-1);
+    border-radius: 32px 32px 0 0;
+  }
+
+  /* =====================================================================
+   * Landing (2026-12): editorial serif display type on plain warm
+   * surfaces, monochrome ink with the violet accent used sparingly.
+   * No illustrated scenery: the product preview is the only picture.
+   * ===================================================================== */
+  :root {
+    --lx-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+    --lx-nav-h: 88px;
+    --lx-bg: #0A0A0D;
+    --lx-surface: #141418;
+    --lx-surface-2: #1B1B21;
+    --lx-ink: #F3F2EE;
+    --lx-ink-2: #A9A8B3;
+    --lx-muted-ink: #66656F;
+    --lx-line: #24242B;
+    --lx-hover: rgba(255, 255, 255, 0.07);
+    --lx-nav-bg: rgba(14, 14, 20, 0.55);
+    --lx-nav-line: rgba(255, 255, 255, 0.08);
+    --lx-panel: #121216;
+    --lx-panel-line: rgba(255, 255, 255, 0.07);
+    --lx-feature-bg: linear-gradient(150deg, #7B6CF8 0%, #5B4BEF 55%, #3F33C4 100%);
+    --lx-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 48px -30px rgba(0, 0, 0, 0.8);
+    --lx-hero-ink: var(--lx-ink);
+    --lx-hero-ink-2: var(--lx-ink-2);
+    --lx-mock-bg: #141418;
+    --lx-mock-line: #26262D;
+    --lx-mock-soft: #1C1C22;
+  }
+
+  [data-theme="light"] {
+    --lx-bg: #FBFBF9;
+    --lx-surface: #FFFFFF;
+    --lx-surface-2: #F4F4F1;
+    --lx-ink: #111114;
+    --lx-ink-2: #5A5B64;
+    --lx-muted-ink: #A2A3AB;
+    --lx-line: #EAEAEC;
+    --lx-hover: rgba(17, 17, 20, 0.06);
+    --lx-nav-bg: rgba(255, 255, 255, 0.6);
+    --lx-nav-line: rgba(255, 255, 255, 0.7);
+    --lx-panel: #111114;
+    --lx-panel-line: transparent;
+    --lx-feature-bg: #0E0E11;
+    --lx-shadow: 0 1px 2px rgba(17, 17, 20, 0.04), 0 24px 48px -32px rgba(17, 17, 20, 0.28);
+    --lx-hero-ink: var(--lx-ink);
+    --lx-hero-ink-2: var(--lx-ink-2);
+    --lx-mock-bg: #FFFFFF;
+    --lx-mock-line: #ECECEF;
+    --lx-mock-soft: #F6F6F4;
+  }
+
+  .lx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* ---- Page + nav (both views) ---- */
+  html,
+  html body {
+    background-color: var(--lx-bg);
+  }
+  html .island-nav {
+    background: var(--lx-nav-bg);
+    border-color: var(--lx-nav-line);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35);
+  }
+  html .brand-wordmark { color: var(--lx-ink); }
+  html .desktop-nav { background: transparent; padding: 0; }
+  html .nav-link { color: var(--lx-ink-2); }
+  html .nav-link:hover,
+  html .nav-link.active { color: var(--lx-ink); background: var(--lx-hover); }
+  html .btn-header {
+    background: var(--lx-ink);
+    color: var(--lx-bg);
+    box-shadow: none;
+  }
+  html .theme-toggle-btn,
+  html .mobile-menu-btn {
+    background: var(--lx-hover);
+    border-color: transparent;
+    color: var(--lx-ink);
+  }
+
+  /* ---- Shared primitives ---- */
+  .lx-display {
+    font-family: var(--lx-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    word-spacing: normal;
+    text-wrap: balance;
+  }
+  .lx-display em { font-style: italic; }
+  .lx-muted { color: var(--lx-muted-ink); }
+
+  .lx-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: transform 200ms var(--ease-fluid), box-shadow 200ms ease, background-color 200ms ease;
+  }
+  .lx-btn svg { width: 17px; height: 17px; transition: transform 200ms var(--ease-fluid); }
+  .lx-btn:hover { transform: translateY(-1px); }
+  .lx-btn:hover svg { transform: translateX(2px); }
+  .lx-btn-dark { background: var(--lx-ink); color: var(--lx-bg); box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.6); }
+  .lx-btn-light {
+    background: var(--lx-surface);
+    color: var(--lx-ink);
+    box-shadow: 0 0 0 1px var(--lx-line), 0 10px 24px -16px rgba(0, 0, 0, 0.4);
+  }
+  .lx-btn-white { background: #FFFFFF; color: #111114; }
+  .lx-btn-ghost { color: #F3F2EE; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+  .lx-btn-ghost:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5); }
+  .lx-btn-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #B7AEFF, #5B4BEF 70%);
+    box-shadow: 0 0 0 3px var(--lx-surface), 0 0 0 4px var(--lx-line);
+  }
+
+  .lx-kicker {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lx-muted-ink);
+    margin-bottom: 10px;
+  }
+
+  /* ---- Hero ---- */
+  .lx-hero {
+    position: relative;
+    margin-top: calc(-1 * var(--lx-nav-h));
+    padding-top: calc(var(--lx-nav-h) + clamp(56px, 8vw, 112px));
+    padding-bottom: 0;
+    color: var(--lx-ink);
+  }
+  .lx-hero-copy {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .lx-hero-title {
+    font-size: clamp(50px, 8.4vw, 104px);
+    line-height: 0.94;
+    color: var(--lx-hero-ink);
+    margin: 0 0 24px;
+  }
+  .lx-hero-sub {
+    max-width: 520px;
+    font-size: clamp(16px, 1.6vw, 18px);
+    line-height: 1.6;
+    color: var(--lx-hero-ink-2);
+    margin-bottom: 32px;
+  }
+  .lx-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .lx-stage {
+    position: relative;
+    margin-top: clamp(56px, 7vw, 88px);
+  }
+  .lx-stack {
+    width: min(1060px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 28px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 32px;
+  }
+  .lx-stack p { font-size: 14px; color: var(--lx-muted-ink); }
+  .lx-stack ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px clamp(20px, 3.4vw, 44px);
+  }
+  .lx-stack li {
+    font-size: clamp(16px, 1.6vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--lx-ink);
+  }
+
+  /* Product preview */
+  .lx-mock {
+    position: relative;
+    z-index: 1;
+    width: min(1060px, calc(100% - 32px));
+    margin: 0 auto;
+    background: var(--lx-mock-bg);
+    color: var(--lx-ink);
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px var(--lx-line), 0 40px 80px -40px rgba(17, 17, 20, 0.35);
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.4;
+    word-spacing: normal;
+  }
+  .lx-mock-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 54px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--lx-mock-line);
+  }
+  .lx-mock-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; width: 168px; }
+  .lx-mock-brand svg { width: 18px; height: 18px; color: var(--lx-ink); }
+  .lx-mock-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 1 320px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 9px;
+    background: var(--lx-mock-soft);
+    color: var(--lx-muted-ink);
+  }
+  .lx-mock-search svg { width: 14px; height: 14px; }
+  .lx-mock-search kbd {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--lx-mock-line);
+  }
+  .lx-mock-user { margin-left: auto; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .lx-mock-user span { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #F7B267, #E35D6A); }
+  .lx-mock-body { display: grid; grid-template-columns: 186px 1fr; height: calc(100% - 54px); }
+  .lx-mock-side {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 12px;
+    border-right: 1px solid var(--lx-mock-line);
+    color: var(--lx-ink-2);
+  }
+  .lx-mock-side span { padding: 7px 10px; border-radius: 8px; }
+  .lx-mock-side .is-active { background: var(--lx-mock-soft); color: var(--lx-ink); font-weight: 600; }
+  .lx-mock-side-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--lx-muted-ink); }
+  .lx-mock-main { padding: 18px 20px; min-width: 0; }
+  .lx-mock-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .lx-mock-head strong { display: block; font-size: 16px; }
+  .lx-mock-head small { color: var(--lx-muted-ink); }
+  .lx-mock-cta { background: var(--lx-ink); color: var(--lx-bg); padding: 7px 12px; border-radius: 8px; font-weight: 600; white-space: nowrap; }
+  .lx-mock-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .lx-mock-kpis > div {
+    border: 1px solid var(--lx-mock-line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    column-gap: 6px;
+  }
+  .lx-mock-kpis small { grid-column: 1 / -1; color: var(--lx-muted-ink); margin-bottom: 4px; }
+  .lx-mock-kpis b { font-size: 22px; letter-spacing: -0.03em; }
+  .lx-mock-kpis i { font-style: normal; color: var(--lx-muted-ink); font-size: 11px; }
+  .lx-mock-kpis .is-accent { background: linear-gradient(150deg, #7B6CF8, #5B4BEF); border-color: transparent; color: #FFFFFF; }
+  .lx-mock-kpis .is-accent small,
+  .lx-mock-kpis .is-accent i { color: rgba(255, 255, 255, 0.8); }
+  .lx-mock-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; }
+  .lx-mock-list { display: flex; flex-direction: column; gap: 6px; }
+  .lx-mock-list > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--lx-mock-line);
+  }
+  .lx-mock-list .is-active { background: var(--lx-ink); color: var(--lx-bg); border-color: transparent; }
+  .lx-mock-list p { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .lx-mock-list small { color: var(--lx-muted-ink); }
+  .lx-mock-list .is-active small { color: inherit; opacity: 0.7; }
+  .lx-mock-list em {
+    font-style: normal;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: var(--lx-mock-soft);
+    color: var(--lx-ink-2);
+  }
+  .lx-mock-list em.hot { background: rgba(109, 93, 246, 0.14); color: #6D5DF6; }
+  .lx-mock-list .is-active em.hot { background: #6D5DF6; color: #FFFFFF; }
+  .av { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; }
+  .av1 { background: linear-gradient(135deg, #8EC5FC, #6D5DF6); }
+  .av2 { background: linear-gradient(135deg, #F7B267, #E35D6A); }
+  .av3 { background: linear-gradient(135deg, #A8E6CF, #3BA776); }
+  .av4 { background: linear-gradient(135deg, #FDD6BD, #C07A5A); }
+  .lx-mock-detail {
+    border-radius: 14px;
+    padding: 14px;
+    background: linear-gradient(150deg, #7B6CF8 0%, #5B4BEF 60%, #4B3FD6 100%);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .lx-mock-detail small { opacity: 0.75; }
+  .lx-mock-detail b { font-size: 18px; letter-spacing: -0.02em; }
+  .lx-mock-score { height: 8px; border-radius: 9999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; margin: 6px 0; }
+  .lx-mock-score span { display: block; height: 100%; background: #FFFFFF; border-radius: inherit; }
+  .lx-mock-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lx-mock-tags span { background: rgba(255, 255, 255, 0.16); padding: 3px 8px; border-radius: 9999px; font-weight: 600; }
+
+  /* ---- Statement ---- */
+  .lx-statement {
+    padding: clamp(88px, 11vw, 150px) 0 clamp(40px, 5vw, 64px);
+    border: none;
+    background: transparent;
+    text-align: center;
+    --reveal-word-muted: color-mix(in srgb, var(--lx-ink) 16%, transparent);
+    --reveal-word-active: var(--lx-ink);
+  }
+  .lx-statement-text {
+    max-width: 940px;
+    margin: 26px auto 0;
+    font-size: clamp(34px, 5.2vw, 62px);
+    line-height: 1.06;
+  }
+  .lx-statement-text .reveal-word { margin-right: 0; }
+
+  /* ---- Sections ---- */
+  .lx-section { padding: clamp(72px, 9vw, 128px) 0; }
+  .lx-section, .lx-cta-section { border-top: none; }
+  .lx-section > .container { position: relative; }
+  .lx-section > .container::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: calc(-1 * clamp(72px, 9vw, 128px));
+    border-top: 1px solid var(--lx-line);
+  }
+  .lx-section-head {
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .lx-h2 {
+    margin-top: 0;
+    font-size: clamp(40px, 5.8vw, 70px);
+    line-height: 1.02;
+    color: var(--lx-ink);
+  }
+  .lx-lede {
+    max-width: 560px;
+    margin: 20px auto 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--lx-ink-2);
+  }
+
+  /* Rules */
+  .lx-rules {
+    display: grid;
+    grid-template-columns: 1fr 1.18fr 1fr;
+    align-items: center;
+    gap: 22px;
+    margin-top: 60px;
+  }
+  .lx-rule {
+    display: flex;
+    flex-direction: column;
+    min-height: 380px;
+    padding: 28px;
+    border-radius: 24px;
+    background: var(--lx-surface);
+    box-shadow: 0 0 0 1px var(--lx-line), var(--lx-shadow);
+    color: var(--lx-ink);
+  }
+  .lx-rule-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--lx-ink);
+    color: var(--lx-bg);
+    box-shadow: 0 0 0 5px var(--lx-surface), 0 0 0 6px var(--lx-line), 0 14px 24px -10px rgba(0, 0, 0, 0.45);
+    margin: 4px 0 44px 4px;
+  }
+  .lx-rule-icon svg { width: 20px; height: 20px; }
+  .lx-rule h3 { font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .lx-rule p { font-size: 14.5px; line-height: 1.6; color: var(--lx-ink-2); }
+  .lx-rule ul { list-style: none; margin-top: 18px; display: grid; gap: 8px; font-size: 14px; font-weight: 500; }
+  .lx-rule li { display: flex; align-items: center; gap: 10px; }
+  .lx-rule li::before { content: ""; width: 8px; height: 8px; transform: rotate(45deg); background: var(--lx-ink); border-radius: 1px; flex-shrink: 0; }
+  .lx-rule-link { margin-top: auto; padding-top: 22px; align-self: flex-end; font-size: 14px; font-weight: 600; }
+  .lx-rule-link span, .lx-rule-feature-foot a span { display: inline-block; transition: transform 200ms var(--ease-fluid); }
+  .lx-rule-link:hover span, .lx-rule-feature-foot a:hover span { transform: translateX(3px); }
+
+  .lx-rule-feature { padding: 6px; min-height: 452px; }
+  .lx-rule-feature-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 34px;
+    border-radius: 20px;
+    background: var(--lx-feature-bg);
+    color: #FFFFFF;
+  }
+  .lx-rule-feature-body .lx-rule-icon {
+    background: #FFFFFF;
+    color: #111114;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.12), 0 14px 24px -10px rgba(0, 0, 0, 0.5);
+    margin-bottom: auto;
+  }
+  .lx-rule-feature-body h3 { font-size: 26px; margin-top: 64px; }
+  .lx-rule-feature-body p { color: rgba(255, 255, 255, 0.78); }
+  .lx-rule-feature-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px 8px;
+    font-size: 14px;
+    color: var(--lx-ink-2);
+  }
+  .lx-rule-feature-foot b { color: var(--lx-ink); }
+  .lx-rule-feature-foot a { color: var(--lx-ink); font-weight: 600; }
+
+  /* Threshold */
+  .lx-threshold {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+    margin-top: 22px;
+    padding: clamp(24px, 4vw, 40px);
+    border-radius: 28px;
+    background: var(--lx-surface);
+    box-shadow: 0 0 0 1px var(--lx-line), var(--lx-shadow);
+  }
+  .lx-threshold h3 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; color: var(--lx-ink); margin-bottom: 12px; }
+  .lx-threshold-copy p { color: var(--lx-ink-2); font-size: 15px; line-height: 1.6; }
+  .lx-threshold-track {
+    position: relative;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--lx-surface-2);
+    box-shadow: inset 0 0 0 1px var(--lx-line);
+    margin-top: 34px;
+  }
+  .lx-threshold-fill {
+    position: absolute;
+    left: 70%;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 0 9999px 9999px 0;
+    background: linear-gradient(90deg, #8B7FF9, #5B4BEF);
+  }
+  .lx-threshold-mark {
+    position: absolute;
+    left: 70%;
+    top: -10px;
+    bottom: -10px;
+    width: 2px;
+    background: var(--lx-ink);
+  }
+  .lx-threshold-mark b {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--lx-ink);
+    color: var(--lx-bg);
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 9999px;
+  }
+  .lx-threshold-scale {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--lx-muted-ink);
+    margin: 12px 0 22px;
+  }
+  .lx-threshold-routes { list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--lx-ink-2); }
+  .lx-threshold-routes li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lx-threshold-routes b { color: var(--lx-ink); font-weight: 600; min-width: 104px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .dot-muted { background: var(--lx-muted-ink); }
+  .dot-hot { background: #6D5DF6; }
+  .dot-review { background: #F59E0B; }
+
+  /* Request path panel */
+  .lx-panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    margin-top: 60px;
+    padding: clamp(18px, 4vw, 52px);
+    border-radius: 32px;
+    background: var(--lx-panel);
+    box-shadow: 0 0 0 1px var(--lx-panel-line);
+    color: #F3F2EE;
+  }
+  .lx-panel::after {
+    content: "";
+    position: absolute;
+    right: -160px;
+    bottom: -200px;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    border: 70px solid rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+  }
+  .lx-flow-card {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    border-radius: 24px;
+    background: #F4F3EF;
+    color: #111114;
+  }
+  .lx-flow-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.3);
+  }
+  .lx-flow-head strong { font-size: 17px; letter-spacing: -0.02em; }
+  .lx-flow-live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #3B7A1F; }
+  .lx-flow-live span { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+  .lx-flow {
+    list-style: none;
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding-left: 22px;
+  }
+  .lx-flow::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 18px;
+    bottom: 18px;
+    border-left: 2px dashed #CFCDC6;
+  }
+  .lx-flow li {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    padding: 10px 14px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    font-size: 14px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .lx-flow li small { color: #74747C; font-size: 12.5px; }
+  .lx-flow li.is-core { background: #111114; color: #FFFFFF; }
+  .lx-flow li.is-core small { color: rgba(255, 255, 255, 0.65); }
+  .lx-node-dot {
+    position: absolute;
+    left: -22px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 0 3px #F4F3EF, 0 0 0 4px #D8D6CF;
+  }
+  .lx-flow-branch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+    padding-left: 22px;
+  }
+  .lx-flow-branch div {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px dashed #CFCDC6;
+    font-size: 14px;
+  }
+  .lx-flow-branch small { color: #74747C; font-size: 12.5px; }
+  .lx-flow-bubble {
+    display: inline-block;
+    margin: 14px 0 0 22px;
+    background: #111114;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 9999px;
+  }
+  .lx-panel-copy { position: relative; z-index: 1; }
+  .lx-panel-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: #FFFFFF;
+    margin-bottom: 26px;
+  }
+  .lx-panel-icon svg { width: 28px; height: 28px; }
+  .lx-panel-title { font-size: clamp(28px, 3vw, 36px); line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 14px; }
+  .lx-panel-copy > p { color: #B4B3BD; font-size: 16px; line-height: 1.65; max-width: 460px; }
+  .lx-panel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 28px 0 30px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.09); }
+  .lx-panel-cols .lx-kicker { color: #8D8C97; }
+  .lx-panel-cols p { font-size: 14px; line-height: 1.6; color: #C9C8D0; }
+  .lx-panel-note { margin-top: 16px; font-size: 12.5px; color: #7D7C87; }
+
+  /* Limits */
+  .lx-limits {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: stretch;
+    margin-top: 60px;
+  }
+  .lx-sandbox {
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+    padding: clamp(26px, 4vw, 40px);
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    background: var(--lx-surface-2);
+    box-shadow: inset 0 0 0 1px var(--lx-line);
+    color: var(--lx-ink);
+  }
+  .lx-sandbox .lx-kicker { margin-bottom: auto; }
+  .lx-sandbox h3 { font-size: clamp(36px, 4.2vw, 54px); line-height: 1.02; margin: 56px 0 16px; max-width: 420px; }
+  .lx-sandbox p { max-width: 400px; font-size: 15px; line-height: 1.6; color: var(--lx-ink-2); }
+  .lx-limit-list { list-style: none; display: flex; flex-direction: column; justify-content: center; }
+  .lx-limit-list li {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 20px;
+    align-items: start;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--lx-line);
+  }
+  .lx-limit-list li:first-child { border-top: 1px solid var(--lx-line); }
+  .lx-limit-list code {
+    justify-self: start;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: var(--lx-surface);
+    color: var(--lx-ink);
+    box-shadow: 0 0 0 1px var(--lx-line);
+    white-space: nowrap;
+  }
+  .lx-limit-list h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--lx-ink); margin-bottom: 4px; }
+  .lx-limit-list p { font-size: 14.5px; line-height: 1.6; color: var(--lx-ink-2); }
+
+  /* CTA */
+  .lx-cta-section { padding: 0 0 clamp(64px, 8vw, 112px); }
+  .lx-cta {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px;
+    background: var(--lx-panel);
+    box-shadow: 0 0 0 1px var(--lx-panel-line);
+    color: #F3F2EE;
+    text-align: center;
+  }
+  .lx-cta-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(72px, 10vw, 128px) 20px;
+  }
+  .lx-cta-copy h2 { font-size: clamp(44px, 6.4vw, 80px); line-height: 1; margin-bottom: 16px; }
+  .lx-cta-copy p { max-width: 460px; color: #B4B3BD; font-size: 16.5px; line-height: 1.6; margin-bottom: 28px; }
+
+  /* Footer (both views) */
+  html .site-footer {
+    background: var(--lx-bg);
+    border-top: 1px solid var(--lx-line);
+    border-radius: 0;
+  }
+
+  /* ---- /demo workspace in the landing language ----
+   * Same warm page, ink buttons and serif display heading; the violet
+   * accent stays for focus, selection and live status only. */
+  html[data-view="demo"] {
+    --bg-base: var(--lx-bg);
+    --bg-surface-1: var(--lx-surface);
+    --border-default: var(--lx-line);
+    --border-subtle: var(--lx-line);
+    --btn-primary-bg: var(--lx-ink);
+    --btn-primary-text: var(--lx-bg);
+    --btn-primary-hover: var(--lx-ink);
+    --panel-bg: #111114;
+    --bg-surface-2: var(--lx-surface-2);
+    --bg-surface-3: var(--lx-hover);
+    --input-bg: var(--lx-surface-2);
+    --input-focus-bg: var(--lx-surface);
+  }
+  html[data-view="demo"] .demo-section { background: var(--lx-bg); }
+  html[data-view="demo"] .demo-title {
+    font-family: var(--lx-serif);
+    font-weight: 400;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    word-spacing: normal;
+    color: var(--lx-ink);
+  }
+  html[data-view="demo"] .btn-primary { box-shadow: none; }
+  html[data-view="demo"] .btn-primary:hover { box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.5); }
+  html[data-view="demo"] .intake-card {
+    background: var(--lx-surface);
+    box-shadow: 0 0 0 1px var(--lx-line), var(--lx-shadow);
+  }
+  html[data-view="demo"] .demo-back-btn {
+    background: var(--lx-surface);
+    box-shadow: 0 0 0 1px var(--lx-line);
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 1000px) {
+    .lx-rules { grid-template-columns: 1fr 1fr; }
+    .lx-rule-feature { grid-column: 1 / -1; order: -1; min-height: 0; }
+    .lx-rule-feature-body h3 { margin-top: 40px; }
+    .lx-rule { min-height: 0; }
+    .lx-threshold, .lx-panel, .lx-limits { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .lx-mock-body { grid-template-columns: 1fr; }
+    .lx-mock-side, .lx-mock-search, .lx-mock-detail, .lx-mock-cta { display: none; }
+    .lx-mock-kpis { grid-template-columns: 1fr 1fr; }
+    .lx-mock-split { grid-template-columns: 1fr; }
+    .lx-mock-brand { width: auto; }
+    .lx-rules { grid-template-columns: 1fr; }
+    .lx-panel-cols { grid-template-columns: 1fr; }
+    .lx-limit-list li { grid-template-columns: 1fr; gap: 10px; }
+    .lx-stack { justify-content: center; text-align: center; }
+    .lx-stack ul { justify-content: center; gap: 8px 22px; }
+  }
 </style>
 </head>
 <body>
@@ -2091,65 +3392,109 @@
 </div>
 
 <main id="main-content">
-  <!-- Hero Section per B5 -->
-  <section class="hero-section" id="hero" data-section="hero">
-    <div class="container">
-      <div class="hero-content">
-        <a href="/demo" class="hero-badge" aria-label="Explore the qualification pipeline" data-demo-cta>
-          <span class="hero-badge-tag">PIPELINE</span>
-          <span class="hero-badge-divider"></span>
-          <span class="hero-badge-label">Inbound lead qualification</span>
-          <span class="hero-badge-arrow">&rarr;</span>
+  <!-- Hero: editorial headline over a plain page, full product preview underneath -->
+  <section class="hero-section lx-hero" id="hero" data-section="hero">
+    <div class="container lx-hero-copy">
+      <h1 class="lx-display lx-hero-title">
+        Qualify every lead<br>before it goes <em>cold.</em>
+      </h1>
+
+      <p class="lx-hero-sub">
+        LeadIntel validates each enquiry, rejects duplicates at the database, scores buying intent and alerts sales about the hot ones, all in one traceable request.
+      </p>
+
+      <div class="lx-hero-actions">
+        <a href="/demo" class="lx-btn lx-btn-dark" data-demo-cta>
+          Try the live demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
+        <a href="#architecture" class="lx-btn lx-btn-light">
+          See the request path
+          <span class="lx-btn-dot" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
 
-        <h1 class="hero-headline">
-          Inbound leads verified in real time, without pipeline friction.
-        </h1>
-
-        <p class="hero-value-prop">
-          LeadIntel validates schema requirements, detects duplicate submissions, computes qualification scores, and routes accepted prospects through n8n.
-        </p>
-
-        <div class="hero-actions">
-          <a href="/demo" class="btn-primary" data-demo-cta>Try the demo form &rarr;</a>
-          <a href="#architecture" class="hero-secondary-link">Inspect request path &nearr;</a>
+    <div class="lx-stage">
+      <!-- Illustrative product preview built from the same pieces as the /demo workspace -->
+      <div class="lx-mock" role="img" aria-label="Preview of the LeadIntel workspace: a lead inbox with intent scores and a selected lead routed to sales. Sample data.">
+        <div class="lx-mock-top">
+          <div class="lx-mock-brand">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="8" height="8" rx="2" fill="#6D5DF6"/>
+              <rect x="14" y="2" width="8" height="8" rx="2" fill="currentColor"/>
+              <rect x="14" y="14" width="8" height="8" rx="2" fill="#22C55E"/>
+            </svg>
+            LeadIntel
+          </div>
+          <div class="lx-mock-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            Search leads or companies…
+            <kbd>⌘K</kbd>
+          </div>
+          <div class="lx-mock-user"><span></span>Sales desk</div>
+        </div>
+        <div class="lx-mock-body">
+          <aside class="lx-mock-side">
+            <span class="lx-mock-side-label">Workspace</span>
+            <span class="is-active">Lead inbox</span>
+            <span>Pipeline</span>
+            <span>Workflows</span>
+            <span>Alerts</span>
+            <span>Audit log</span>
+          </aside>
+          <div class="lx-mock-main">
+            <div class="lx-mock-head">
+              <div>
+                <strong>Lead inbox</strong>
+                <small>Scored and routed as they arrive · sample data</small>
+              </div>
+              <span class="lx-mock-cta">+ Send test lead</span>
+            </div>
+            <div class="lx-mock-kpis">
+              <div><small>Received</small><b>48</b><i>today</i></div>
+              <div><small>Qualified ≥ 70</small><b>17</b><i>alerted</i></div>
+              <div><small>Duplicates</small><b>6</b><i>409 rejected</i></div>
+              <div class="is-accent"><small>Median score</small><b>63</b><i>of 100</i></div>
+            </div>
+            <div class="lx-mock-split">
+              <div class="lx-mock-list">
+                <div><span class="av av1"></span><p><b>Northwind Labs</b><small>Pricing for 40 seats</small></p><em class="hot">92</em></div>
+                <div class="is-active"><span class="av av2"></span><p><b>Acme Systems</b><small>Demo next week</small></p><em class="hot">84</em></div>
+                <div><span class="av av3"></span><p><b>Lumen Studio</b><small>Just exploring</small></p><em>41</em></div>
+                <div><span class="av av4"></span><p><b>Harbor &amp; Co</b><small>Integration question</small></p><em>58</em></div>
+              </div>
+              <div class="lx-mock-detail">
+                <small>Lead detail</small>
+                <b>Acme Systems</b>
+                <div class="lx-mock-score"><span style="width: 84%"></span></div>
+                <div class="lx-mock-tags"><span>Qualified</span><span>Telegram alert sent</span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="hero-flow" aria-label="Lead intake lifecycle summary">
-        <div class="hero-flow-step">
-          <span>01 / INTAKE</span>
-          Browser sends JSON payload
-        </div>
-        <div class="hero-flow-step">
-          <span>02 / VALIDATE</span>
-          FastAPI enforces schema
-        </div>
-        <div class="hero-flow-step">
-          <span>03 / SCORE</span>
-          Intelligent scoring with fallback
-        </div>
-        <div class="hero-flow-step">
-          <span>04 / ROUTE</span>
-          n8n dispatches audit logs
-        </div>
+      <div class="lx-stack">
+        <p>Built on an inspectable stack</p>
+        <ul>
+          <li>FastAPI</li>
+          <li>PostgreSQL</li>
+          <li>n8n</li>
+          <li>Cloudflare</li>
+          <li>Neon</li>
+          <li>Telegram</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- Tagline Reveal Section per B11 (Mandatory) -->
-  <section class="tagline-reveal-section" id="tagline-reveal">
+  <!-- Tagline reveal (words are split and revealed by script) -->
+  <section class="tagline-reveal-section lx-statement" id="tagline-reveal">
     <div class="container">
-      <div class="tagline-container">
-        <div class="section-tag" style="margin-bottom: 16px;">
-          <span class="section-tag-index">SPEC</span>
-          <span class="section-tag-sep">/</span>
-          <span>Guaranteed integrity</span>
-        </div>
-        <p class="tagline-text" id="tagline-reveal-target">
-          Every lead verified at intake. Zero duplicates in your database. Instant routing for qualified prospects.
-        </p>
-      </div>
+      <p class="lx-display lx-statement-text" id="tagline-reveal-target">
+        Every lead verified at intake. Zero duplicates in your database. Instant routing for qualified prospects.
+      </p>
     </div>
   </section>
 
@@ -2462,178 +3807,180 @@
     </div>
   </section>
 
-  <!-- Processing Rules Section (Features) -->
-  <section class="features-section" id="how-it-works" data-section="how-it-works">
+  <!-- Processing rules -->
+  <section class="features-section lx-section" id="how-it-works" data-section="how-it-works">
     <div class="container">
-      <div class="features-header">
-        <div class="section-tag">
-          <span class="section-tag-index">02</span>
-          <span class="section-tag-sep">/</span>
-          <span>Processing rules</span>
-        </div>
-        <h2 class="features-title">Validation first. Routing second.</h2>
-        <p class="features-intro">
-          Responsibilities are cleanly separated: FastAPI manages intake verification and scoring, while n8n manages workflow branches and audit logs.
-        </p>
+      <header class="lx-section-head">
+        <h2 class="lx-display lx-h2">Four rules stand between<br>a form and <span class="lx-muted">your sales team</span></h2>
+        <p class="lx-lede">FastAPI owns intake, integrity and scoring. n8n owns routing, audit events and alerts. Neither does the other's job.</p>
+      </header>
+
+      <div class="lx-rules">
+        <article class="lx-rule">
+          <span class="lx-rule-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.4 3.4 8.4 8 9 4.6-.6 8-4.6 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>Strict schema validation</h3>
+          <p>Name, a valid email, company, message and source are required. Anything malformed is refused before a single row is written.</p>
+          <ul>
+            <li>HTTP 422 with field-level detail</li>
+            <li>Nothing stored on failure</li>
+          </ul>
+          <a href="/demo" class="lx-rule-link" data-demo-cta>Try a bad input <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="lx-rule lx-rule-feature">
+          <div class="lx-rule-feature-body">
+            <span class="lx-rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>
+            </span>
+            <h3>Intent scoring that never stalls</h3>
+            <p>When an LLM is configured it scores buying intent from 0 to 100. If it times out, errors or returns something malformed, a deterministic heuristic scores the lead instead.</p>
+          </div>
+          <div class="lx-rule-feature-foot">
+            <span><b>LLM</b> &rarr; heuristic fallback</span>
+            <a href="/demo" data-demo-cta>Score a lead <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+
+        <article class="lx-rule">
+          <span class="lx-rule-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          </span>
+          <h3>Duplicates stop at the database</h3>
+          <p>A repeated source and external ID pair is rejected by a unique constraint, so a refresh or a double submit never creates a second record.</p>
+          <ul>
+            <li>UNIQUE (source, external_id)</li>
+            <li>HTTP 409 Conflict on replay</li>
+          </ul>
+          <a href="/demo" class="lx-rule-link" data-demo-cta>Replay a lead <span aria-hidden="true">&rarr;</span></a>
+        </article>
       </div>
 
-      <div class="features-grid">
-        <div class="feature-card">
-          <span class="feature-num">01 / VALIDATE</span>
-          <h3 class="feature-name">Strict schema validation</h3>
-          <p class="feature-desc">FastAPI requires name, valid email format, company, message, and source. Invalid requests return HTTP 422 before any lead is stored.</p>
+      <article class="lx-threshold" aria-label="Qualification threshold">
+        <div class="lx-threshold-copy">
+          <span class="lx-kicker">Rule four · deterministic qualification</span>
+          <h3 class="lx-display">One threshold. No judgement calls.</h3>
+          <p>n8n applies the same 70-point line to every scored lead and records an audit event for each decision.</p>
+        </div>
+        <div class="lx-threshold-viz">
+          <div class="lx-threshold-track" aria-hidden="true">
+            <span class="lx-threshold-fill"></span>
+            <span class="lx-threshold-mark"><b>70</b></span>
+          </div>
+          <div class="lx-threshold-scale" aria-hidden="true"><span>0</span><span>100</span></div>
+          <ul class="lx-threshold-routes">
+            <li><span class="dot dot-muted"></span><b>Below 70</b> Not qualified, audit log only</li>
+            <li><span class="dot dot-hot"></span><b>70 and above</b> Qualified, sales alerted on Telegram</li>
+            <li><span class="dot dot-review"></span><b>No score</b> Manual review, flagged to sales</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Request path -->
+  <section class="arch-section lx-section" id="architecture" data-section="architecture">
+    <div class="container">
+      <header class="lx-section-head">
+        <h2 class="lx-display lx-h2">Six hops.<br><span class="lx-muted">Nothing hidden.</span></h2>
+      </header>
+
+      <div class="lx-panel">
+        <div class="lx-flow-card">
+          <div class="lx-flow-head">
+            <strong>Lead intake flow</strong>
+            <span class="lx-flow-live"><span></span>Live path</span>
+          </div>
+          <ol class="lx-flow" aria-label="The request path, in order">
+            <li><span class="lx-node-dot" style="--c:#8B7FF9"></span><b>Lead form</b><small>Collects intake fields</small></li>
+            <li><span class="lx-node-dot" style="--c:#38BDF8"></span><b>Caddy reverse proxy</b><small>Serves form, proxies webhook</small></li>
+            <li><span class="lx-node-dot" style="--c:#F97316"></span><b>n8n intake webhook</b><small>Forwards payload to FastAPI</small></li>
+            <li class="is-core"><span class="lx-node-dot" style="--c:#FFFFFF"></span><b>FastAPI core</b><small>Validation, dedupe &amp; scoring</small></li>
+            <li><span class="lx-node-dot" style="--c:#22C55E"></span><b>PostgreSQL</b><small>Persistent system of record</small></li>
+            <li><span class="lx-node-dot" style="--c:#F97316"></span><b>n8n qualification</b><small>Applies the 70-point threshold</small></li>
+          </ol>
+          <div class="lx-flow-branch" aria-label="Then, in parallel">
+            <div><b>Audit event log</b><small>Traceable history</small></div>
+            <div><b>Notifications</b><small>Telegram, WhatsApp ready</small></div>
+          </div>
+          <span class="lx-flow-bubble">LLM down? The heuristic takes over</span>
         </div>
 
-        <div class="feature-card">
-          <span class="feature-num">02 / DEDUPLICATE</span>
-          <h3 class="feature-name">Composite duplicate protection</h3>
-          <p class="feature-desc">A repeated source and external ID pair returns HTTP 409 Conflict instead of creating redundant records in PostgreSQL.</p>
-        </div>
-
-        <div class="feature-card">
-          <span class="feature-num">03 / SCORE</span>
-          <h3 class="feature-name">Resilient intent scoring</h3>
-          <p class="feature-desc">FastAPI uses LLM scoring when available, automatically falling back to deterministic heuristics if provider requests fail.</p>
-        </div>
-
-        <div class="feature-card">
-          <span class="feature-num">04 / DISPATCH</span>
-          <h3 class="feature-name">Deterministic qualification</h3>
-          <p class="feature-desc">n8n enforces the 70-point qualification threshold, records the event in audit tables, and triggers notifications accordingly.</p>
+        <div class="lx-panel-copy">
+          <span class="lx-panel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="8" height="8" rx="2" fill="#6D5DF6"/><rect x="14" y="2" width="8" height="8" rx="2" fill="#17182B"/><rect x="14" y="14" width="8" height="8" rx="2" fill="#22C55E"/></svg>
+          </span>
+          <h3 class="lx-panel-title">One job per system</h3>
+          <p>Every hop on this path is real code in this project, not a mock. Each system does one job, so when something fails you know exactly where to look.</p>
+          <div class="lx-panel-cols">
+            <div>
+              <span class="lx-kicker">Intake &amp; scoring</span>
+              <p>FastAPI validates contracts, rejects duplicates, stores verified records in PostgreSQL and produces the score.</p>
+            </div>
+            <div>
+              <span class="lx-kicker">Workflow &amp; operations</span>
+              <p>n8n evaluates business rules, writes audit events and dispatches alerts. A downstream outage never blocks intake.</p>
+            </div>
+          </div>
+          <a href="/demo" class="lx-btn lx-btn-white" data-demo-cta>Trace a request</a>
+          <p class="lx-panel-note">The form confirms acceptance; notifications run asynchronously.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Technical Architecture Section -->
-  <section class="arch-section" id="architecture" data-section="architecture">
+  <!-- Operational limits -->
+  <section class="rel-section lx-section" id="reliability" data-section="reliability">
     <div class="container">
-      <div class="section-tag">
-        <span class="section-tag-index">03</span>
-        <span class="section-tag-sep">/</span>
-        <span>Request path</span>
-      </div>
+      <header class="lx-section-head">
+        <h2 class="lx-display lx-h2">Clear about <span class="lx-muted">its own edges</span></h2>
+      </header>
 
-      <h2 class="features-title">Each system has one dedicated responsibility.</h2>
-      <p class="features-intro">
-        The actual request path implemented by this application—no simulated mock components.
-      </p>
+      <div class="lx-limits">
+        <article class="lx-sandbox">
+          <span class="lx-kicker">Working sandbox prototype</span>
+          <h3 class="lx-display">A public demo, honestly labelled.</h3>
+          <p>This demo runs on cloud sandbox infrastructure. Instances may sleep when idle and need a moment to wake on the first request. Use synthetic information only.</p>
+        </article>
 
-      <div class="arch-bus-wrap">
-        <div class="arch-nodes-grid">
-          <div class="arch-node">
-            <div class="arch-node-name">Lead form</div>
-            <div class="arch-node-role">Collects intake fields</div>
-          </div>
-          <div class="arch-node">
-            <div class="arch-node-name">Caddy reverse proxy</div>
-            <div class="arch-node-role">Serves form &amp; proxies webhook</div>
-          </div>
-          <div class="arch-node">
-            <div class="arch-node-name">n8n intake webhook</div>
-            <div class="arch-node-role">Forwards payload to FastAPI</div>
-          </div>
-          <div class="arch-node highlight-node">
-            <div class="arch-node-name">FastAPI core</div>
-            <div class="arch-node-role">Validation &amp; scoring</div>
-          </div>
-          <div class="arch-node">
-            <div class="arch-node-name">PostgreSQL</div>
-            <div class="arch-node-role">Persistent system of record</div>
-          </div>
-          <div class="arch-node">
-            <div class="arch-node-name">n8n qualification</div>
-            <div class="arch-node-role">Applies score threshold (70)</div>
-          </div>
-          <div class="arch-node">
-            <div class="arch-node-name">Audit event log</div>
-            <div class="arch-node-role">Traceable execution history</div>
-          </div>
-          <div class="arch-node">
-            <div class="arch-node-name">Notifications</div>
-            <div class="arch-node-role">Configured communication channels</div>
-          </div>
-        </div>
-
-        <div class="arch-fallback-pill">
-          Deterministic fallback activates automatically when LLM scoring is unavailable
-        </div>
-      </div>
-
-      <div class="arch-columns">
-        <div>
-          <div class="arch-col-kicker">Intake and scoring</div>
-          <p class="arch-col-text">
-            FastAPI validates contracts, rejects duplicates, stores verified records in PostgreSQL, and produces the intelligence score.
-          </p>
-        </div>
-        <div>
-          <div class="arch-col-kicker">Workflow and operations</div>
-          <p class="arch-col-text">
-            n8n evaluates business rules, writes audit events, and dispatches downstream alerts. Downstream service outages do not affect intake acceptance.
-          </p>
-        </div>
-      </div>
-
-      <span class="arch-footnote">The form confirms intake acceptance; downstream notifications execute asynchronously.</span>
-    </div>
-  </section>
-
-  <!-- Reliability & Operational Limits -->
-  <section class="rel-section" id="reliability" data-section="reliability">
-    <div class="container">
-      <div class="section-tag">
-        <span class="section-tag-index">04</span>
-        <span class="section-tag-sep">/</span>
-        <span>Operational behavior</span>
-      </div>
-
-      <div class="rel-grid">
-        <div>
-          <h2 class="rel-title">Production boundaries and operational expectations.</h2>
-          <div class="rel-stance-card">
-            <div class="rel-stance-head">Working sandbox prototype</div>
-            <p class="rel-stance-desc">
-              This public demo operates on cloud sandbox environments. Instances may sleep when idle and require a brief wake period on the initial request. Use synthetic information only.
-            </p>
-          </div>
-        </div>
-
-        <div class="rel-principles-list">
-          <div class="rel-principle-item">
-            <h3 class="principle-title">Authenticated internal API</h3>
-            <p class="principle-desc">Internal FastAPI endpoints require valid Bearer token authorization, rejecting unauthenticated traffic with HTTP 401.</p>
-          </div>
-
-          <div class="rel-principle-item">
-            <h3 class="principle-title">Predictable error semantics</h3>
-            <p class="principle-desc">Malformed submissions return HTTP 422 with field-level details. Duplicate submissions return HTTP 409 Conflict.</p>
-          </div>
-
-          <div class="rel-principle-item">
-            <h3 class="principle-title">Scoring resilience</h3>
-            <p class="principle-desc">Leads receive scores even during provider outages through local fallback algorithms, ensuring intake never stalls.</p>
-          </div>
-
-          <div class="rel-principle-item">
-            <h3 class="principle-title">Synthetic data notice</h3>
-            <p class="principle-desc">Submissions are stored in the demo PostgreSQL database for testing and demonstration purposes.</p>
-          </div>
-        </div>
+        <ul class="lx-limit-list">
+          <li>
+            <code>401</code>
+            <div><h3>Authenticated internal API</h3><p>Internal FastAPI endpoints require a valid Bearer token and reject everything else.</p></div>
+          </li>
+          <li>
+            <code>422 · 409</code>
+            <div><h3>Predictable error semantics</h3><p>Malformed submissions return field-level detail. Duplicates return a conflict, never a second row.</p></div>
+          </li>
+          <li>
+            <code>fallback</code>
+            <div><h3>Scoring resilience</h3><p>Leads still receive a score during provider outages, so intake never stalls.</p></div>
+          </li>
+          <li>
+            <code>demo data</code>
+            <div><h3>Synthetic data notice</h3><p>Submissions are stored in the demo PostgreSQL database for testing and demonstration.</p></div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- Closing CTA Section -->
-  <section class="cta-section" data-section="cta">
+  <!-- Closing CTA -->
+  <section class="cta-section lx-cta-section" data-section="cta">
     <div class="container">
-      <div class="cta-card">
-        <div class="cta-kicker">Sandbox demonstration</div>
-        <h2 class="cta-title">Inspect the live intake pipeline.</h2>
-        <p class="cta-desc">
-          Submit an illustrative lead above to test schema validation, duplicate detection, and scoring in real time.
-        </p>
-        <a href="/demo" class="btn-primary" data-demo-cta>Open demo form &rarr;</a>
+      <div class="lx-cta">
+        <div class="lx-cta-copy">
+          <h2 class="lx-display">Send a lead through it.</h2>
+          <p>Submit an illustrative enquiry and watch validation, duplicate detection and scoring happen in real time.</p>
+          <div class="lx-hero-actions">
+            <a href="/demo" class="lx-btn lx-btn-white" data-demo-cta>
+              Open the demo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a href="#how-it-works" class="lx-btn lx-btn-ghost">Read the rules</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2972,7 +4319,7 @@ let isSubmitting = false;
 const FIELDS = ["name", "email", "company", "message"];
 
 /* =====================================================================
- * Theme Switcher: Default is dark, with persistent light mode option
+ * Theme Switcher: Default is light, with persistent dark mode option
  * ===================================================================== */
 const THEME_STORAGE_KEY = "leadintel-theme";
 
